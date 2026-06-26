@@ -1,0 +1,12 @@
+services:
+  homework-grader:
+    build: .
+    container_name: homework-grader
+    ports:
+      - "8000:8000"
+    environment:
+      # Set MISTRAL_API_KEY in a .env file (or your shell) to enable Mistral OCR.
+      # If unset, the app automatically falls back to free offline Tesseract.
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY:-}
+      - MISTRAL_MODEL=${MISTRAL_MODEL:-pixtral-12b-2409}
+    restart: unless-stopped
